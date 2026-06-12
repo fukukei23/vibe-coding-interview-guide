@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バイブコーディング面接対策ガイド</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #1e1e2e; --bg-raised: #262638; --code-bg: #2d2d3f;
+  --accent: #7c3aed; --accent-dim: rgba(124,58,237,0.25);
+  --fg: #e4e4f0; --fg-dim: #9494ac; --fg-bright: #fff;
+  --border: #3a3a52; --success: #34d399; --warning: #fbbf24;
+  --radius: 10px;
+  --font-ui: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+body { font-family: var(--font-ui); background: var(--bg); color: var(--fg); line-height: 1.8; min-height: 100vh; }
+body::before { content: ''; position: fixed; top: -30%; left: -20%; width: 70vw; height: 70vw; background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%); pointer-events: none; }
+.container { max-width: 780px; margin: 0 auto; padding: 48px 20px 60px; position: relative; z-index: 1; }
+h1 { font-size: 32px; font-weight: 800; color: var(--fg-bright); margin-bottom: 8px; }
+h1 span { color: var(--accent); }
+.subtitle { color: var(--fg-dim); font-size: 16px; margin-bottom: 16px; }
+.concept-card {
+  background: var(--bg-raised); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 32px;
+}
+.concept-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.06em; }
+.concept-card p { font-size: 15px; line-height: 1.9; }
+.section-title { font-size: 20px; font-weight: 700; color: var(--fg-bright); margin-bottom: 16px; margin-top: 36px; display: flex; align-items: center; gap: 10px; }
+.section-title .icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; background: var(--accent-dim); color: var(--accent);
+  border-radius: 8px; font-size: 16px; flex-shrink: 0;
+}
+
+/* アコーディオン */
+.acc-item { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.acc-header {
+  display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+  cursor: pointer; user-select: none; transition: background 0.2s;
+}
+.acc-header:hover { background: rgba(124,58,237,0.06); }
+.acc-num {
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+  border-radius: 8px; flex-shrink: 0;
+}
+.acc-title { flex: 1; font-size: 15px; font-weight: 600; color: var(--fg-bright); }
+.acc-arrow { color: var(--fg-dim); font-size: 18px; transition: transform 0.25s ease; }
+.acc-item.open .acc-arrow { transform: rotate(90deg); color: var(--accent); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.acc-item.open .acc-body { max-height: 3000px; }
+.acc-content { padding: 0 20px 20px 20px; font-size: 15px; line-height: 1.9; }
+.acc-content p { margin-bottom: 12px; }
+.acc-content ul { margin: 8px 0 12px 20px; }
+.acc-content li { margin-bottom: 6px; }
+
+/* テーブル */
+.acc-content table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+.acc-content th { background: var(--code-bg); color: var(--fg-bright); font-weight: 600; padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--accent); }
+.acc-content td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.acc-content tr:hover td { background: rgba(124,58,237,0.06); }
+
+/* コードブロック */
+.code-block { background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 12px 0; }
+.code-toolbar { display: flex; justify-content: space-between; padding: 8px 14px; background: rgba(0,0,0,0.15); border-bottom: 1px solid var(--border); }
+.code-lang { font-family: var(--font-mono); font-size: 12px; color: var(--fg-dim); background: rgba(255,255,255,0.06); padding: 2px 10px; border-radius: 4px; }
+.code-pre { padding: 14px 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; overflow-x: auto; white-space: pre; color: var(--fg); }
+
+/* 面接Q&A */
+.qa-box { background: var(--bg-raised); border: 1px solid var(--border); border-left: 4px solid var(--warning); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px; }
+.qa-q { font-weight: 700; color: var(--warning); font-size: 14px; margin-bottom: 8px; }
+.qa-a { color: var(--fg); font-size: 14px; line-height: 1.8; }
+
+/* バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+.badge-required { background: rgba(251,191,36,0.15); color: var(--warning); }
+.badge-welcome { background: rgba(52,211,153,0.15); color: var(--success); }
+.badge-practice { background: rgba(124,58,237,0.15); color: #a78bfa; }
+
+/* 相互リンクナビ */
+.nav-links { display: flex; gap: 10px; margin-bottom: 36px; flex-wrap: wrap; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
+  background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--fg); text-decoration: none; font-size: 14px; transition: all 0.2s;
+}
+.nav-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* テーマ切替 */
+.theme-toggle { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 16px; transition: all 0.2s; color: var(--fg-dim); position: absolute; top: 48px; right: 20px; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--fg); }
+body.light { --bg: #f8f9fa; --bg-raised: #fff; --code-bg: #f1f3f5; --fg: #2d2d3f; --fg-dim: #6b7280; --fg-bright: #1a1a2e; --border: #e5e7eb; }
+body.light .acc-item { background: #fff; }
+body.light .qa-box { background: #fff; }
+
+/* フッター */
+.footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--fg-dim); font-size: 13px; text-align: center; }
+.footer a { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 600px) {
+  .container { padding: 32px 14px 48px; }
+  h1 { font-size: 24px; }
+  .acc-content table { font-size: 12px; }
+  .acc-content th, .acc-content td { padding: 8px 10px; }
+  .nav-links { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>バイブコーディング <span>面接対策ガイド</span></h1>
+  <p class="subtitle">オールブルー「バイブコーディングエンジニア」面接で聞かれる基本技術知識</p>
+  <button class="theme-toggle" type="button" aria-label="テーマ切替" onclick="document.body.classList.toggle('light')">🌓</button>
+
+  <div class="concept-card">
+    <div class="concept-label">対象企業</div>
+    <p>オールブルー株式会社 — バイブコーディングを軸にした新規事業立ち上げフェーズ。生成AIを"相棒"として使いこなし、従来では考えられないスピードでプロダクトを形にする。</p>
+  </div>
+
+  <div class="nav-links">
+    <a class="nav-link" href="https://fukukei23.github.io/python-reading-guide/" target="_blank">🐍 Python 読解ガイド</a>
+  </div>
+
+  <!-- Chapter 1: Web技術の基本 -->
+  <div class="section-title"><span class="icon">🌐</span> Chapter 1: Web技術の基本 <span class="badge badge-required">必須</span></div>
+
+  <div class="acc-item" data-key="ch1-html">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">1</div>
+      <div class="acc-title">HTML — Webページの「骨組み」</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <p>HTML（HyperText Markup Language）は、Webページの<strong>構造と意味</strong>を定義する言語です。例えるなら、図書館の「棚札」—「この棚には小説があります」「ここは入口です」という案内札です。</p>
+      <table>
+        <tr><th>タグ</th><th>役割</th><th>例</th></tr>
+        <tr><td><code>&lt;h1&gt;</code>〜<code>&lt;h6&gt;</code></td><td>見出し</td><td><code>&lt;h1&gt;商品一覧&lt;/h1&gt;</code></td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>段落（テキスト）</td><td><code>&lt;p&gt;この商品は〜&lt;/p&gt;</code></td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>リンク</td><td><code>&lt;a href="https://..."&gt;リンク先&lt;/a&gt;</code></td></tr>
+        <tr><td><code>&lt;div&gt;</code></td><td>まとまり（箱）</td><td>複数要素をグループ化</td></tr>
+        <tr><td><code>&lt;form&gt;</code></td><td>入力フォーム</td><td><code>&lt;form&gt;&lt;input type="text"&gt;&lt;/form&gt;</code></td></tr>
+        <tr><td><code>&lt;button&gt;</code></td><td>ボタン</td><td><code>&lt;button&gt;送信&lt;/button&gt;</code></td></tr>
+        <tr><td><code>&lt;img&gt;</code></td><td>画像</td><td><code>&lt;img src="photo.jpg"&gt;</code></td></tr>
+        <tr><td><code>&lt;table&gt;</code></td><td>表</td><td>データを表形式で表示</td></tr>
+      </table>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「HTMLはWebページの骨組みです。見出しや段落、リンク、フォームなどの『意味』をブラウザに伝える役割を持ちます。デザイン（色や配置）はCSSが担当し、HTML自体は構造だけを定義します」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch1-css">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">2</div>
+      <div class="acc-title">CSS — Webページの「見た目」</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <p>CSS（Cascading Style Sheets）は、HTMLで作った骨組みに<strong>色・配置・サイズ</strong>などの見た目を適用します。例えるなら図書館の「内装」—壁の色、棚の配置、照明の明るさです。</p>
+      <table>
+        <tr><th>プロパティ</th><th>役割</th><th>例</th></tr>
+        <tr><td><code>color</code></td><td>文字の色</td><td><code>color: red;</code></td></tr>
+        <tr><td><code>background-color</code></td><td>背景色</td><td><code>background-color: #fff;</code></td></tr>
+        <tr><td><code>font-size</code></td><td>文字サイズ</td><td><code>font-size: 16px;</code></td></tr>
+        <tr><td><code>margin</code></td><td>外側の余白</td><td><code>margin: 20px;</code></td></tr>
+        <tr><td><code>padding</code></td><td>内側の余白</td><td><code>padding: 10px;</code></td></tr>
+        <tr><td><code>display: flex</code></td><td>横並び配置</td><td>要素を横に並べる</td></tr>
+        <tr><td><code>width / height</code></td><td>幅・高さ</td><td><code>width: 100%;</code></td></tr>
+      </table>
+      <p><strong>レスポンシブデザイン</strong>: <code>@media</code> ルールで「画面幅が768px以下ならこのデザイン」と指定し、スマホ・タブレット・PCで同じページが見やすいように自動調整する仕組みです。</p>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「CSSは見た目を制御します。HTMLが『ここに見出しがある』と定義するのに対し、CSSは『その見出しは赤くて24pxで表示する』と指示します。最近はFlexboxやGridという配置技術が主流で、複雑なレイアウトも少ないコードで実現できます」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch1-api">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">3</div>
+      <div class="acc-title">API — システム間の「やり取り」</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <p>API（Application Programming Interface）は、<strong>ソフトウェア同士が通信するための窓口</strong>です。例えるならレストランの注文—あなた（クライアント）がウェイター（API）に注文し、厨房（サーバー）が料理（データ）を返します。</p>
+      <table>
+        <tr><th>用語</th><th>意味</th></tr>
+        <tr><td><strong>リクエスト</strong></td><td>ブラウザからサーバーへの「これください」</td></tr>
+        <tr><td><strong>レスポンス</strong></td><td>サーバーからブラウザへの「はい、どうぞ（データ）」</td></tr>
+        <tr><td><strong>エンドポイント</strong></td><td>APIのURL（例: <code>/api/users</code>）</td></tr>
+        <tr><td><strong>GET</strong></td><td>データを取得する（「見せて」）</td></tr>
+        <tr><td><strong>POST</strong></td><td>データを送信する（「これ保存して」）</td></tr>
+        <tr><td><strong>PUT</strong></td><td>データを更新する（「これに変えて」）</td></tr>
+        <tr><td><strong>DELETE</strong></td><td>データを削除する（「消して」）</td></tr>
+        <tr><td><strong>JSON</strong></td><td>データの共通フォーマット（ブラウザとサーバーの共通言語）</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="code-toolbar"><span class="code-lang">JSON</span></div>
+        <div class="code-pre">{
+  "name": "田中太郎",
+  "age": 30,
+  "orders": [
+    {"item": "靴", "price": 12000},
+    {"item": "靴下", "price": 800}
+  ]
+}</div>
+      </div>
+      <p><strong>自分のプロジェクトでの例:</strong></p>
+      <ul>
+        <li>NexusCore: <code>/api/v1/chat</code> にPOSTでメッセージを送ると、AIの返答がJSONで返る</li>
+        <li>reserve-optimizer: LINE webhook APIがユーザーメッセージを受け取り、Google Sheets APIにデータを送信</li>
+      </ul>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「APIはシステム同士が通信する窓口です。私のプロジェクトでは、LINEのAPIがユーザーメッセージを受け取り、Google Sheets APIにデータを書き込むという流れで予約システムを構築しました。HTTPメソッドで操作を指定し、JSONという共通フォーマットでデータをやり取りします」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch1-architecture">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">4</div>
+      <div class="acc-title">Webシステムの全体像</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <div class="code-block">
+        <div class="code-toolbar"><span class="code-lang">図解</span></div>
+        <div class="code-pre">┌─────────────┐    HTTPリクエスト    ┌─────────────┐
+│  ブラウザ     │ ─────────────────→  │  サーバー     │
+│  （ユーザー） │ ←─────────────────  │  （プログラム）│
+└─────────────┘    HTTPレスポンス     └─────────────┘
+   HTML/CSS/JS                          Python/Node.js
+                                           │
+                                           ▼
+                                    ┌─────────────┐
+                                    │  データベース  │
+                                    │  （情報保管）  │
+                                    └─────────────┘</div>
+      </div>
+      <table>
+        <tr><th>用語</th><th>役割</th><th>自分のプロジェクトでの例</th></tr>
+        <tr><td><strong>フロントエンド</strong></td><td>ユーザーが見る画面</td><td>NexusCoreのGradio UI</td></tr>
+        <tr><td><strong>バックエンド</strong></td><td>データ処理・API</td><td>NexusCoreのFastAPIサーバー</td></tr>
+        <tr><td><strong>データベース</strong></td><td>情報の保管</td><td>Google Sheets（reserve-optimizer）</td></tr>
+        <tr><td><strong>サーバー</strong></td><td>プログラムを動かす環境</td><td>Cloudflare Workers</td></tr>
+        <tr><td><strong>クライアント</strong></td><td>ユーザー側のプログラム</td><td>ブラウザ・LINEアプリ</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- Chapter 2: プロンプト設計 -->
+  <div class="section-title"><span class="icon">💬</span> Chapter 2: プロンプト設計 <span class="badge badge-required">必須</span></div>
+
+  <div class="acc-item" data-key="ch2-elements">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">5</div>
+      <div class="acc-title">プロンプト設計の5要素</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <p>良いプロンプトは以下の5要素で構成されます:</p>
+      <table>
+        <tr><th>要素</th><th>役割</th><th>悪い例 → 良い例</th></tr>
+        <tr><td><strong>役割（Role）</strong></td><td>AIに「誰として答えるか」を指定</td><td>「答えて」→「あなたはシニアPythonエンジニアです」</td></tr>
+        <tr><td><strong>文脈（Context）</strong></td><td>背景情報を提供</td><td>「予約システムを作って」→「飲食店向けのLINE予約システムです。1日30組です」</td></tr>
+        <tr><td><strong>タスク（Task）</strong></td><td>具体的な指示</td><td>「何か作って」→「FastAPIでPOSTエンドポイントを作成してください」</td></tr>
+        <tr><td><strong>制約（Constraints）</strong></td><td>守るべきルール</td><td>「→「エラーハンドリングはtry/exceptで。日本語のエラーメッセージを返してください」</td></tr>
+        <tr><td><strong>出力形式（Format）</strong></td><td>結果の形</td><td>「→「JSON形式で出力してください。キーはname, price, statusです」</td></tr>
+      </table>
+      <p><strong>特に重要なのは「制約」</strong>です。AIは制約がないと暴走するので、エラーハンドリングの方法や使用するライブラリなど、境界を明確にすることが品質担保の鍵です。</p>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch2-practice">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">6</div>
+      <div class="acc-title">プロンプト設計の実践（NexusCore実例）</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <div class="code-block">
+        <div class="code-toolbar"><span class="code-lang">Prompt</span></div>
+        <div class="code-pre">あなたはシニアPythonエンジニアです。（← Role）
+
+【文脈】
+NexusCoreは複数のLLMを統合管理するバックエンドシステムです。
+現在、LLMルーターにバジェット管理機能を追加する必要があります。
+
+【タスク】
+以下の仕様でBudgetManagerクラスを実装してください:
+- 1回あたりの呼び出し上限: 80 JPY
+- 1日のソフトリミット: 1000 JPY（警告）
+- 1日のハードリミット: 1500 JPY（ブロック）
+
+【制約】
+- スレッドセーフであること（threading.Lockを使用）
+- JSONLファイルに利用履歴を記録すること
+- 既存のRoutedLLMクラスに影響を与えないこと
+
+【出力形式】
+Pythonクラスとして出力。docstringに処理フローを記載。</div>
+      </div>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「プロンプト設計では5要素を意識しています。役割・文脈・タスク・制約・出力形式です。特に『制約』が重要で、AIは制約がないと暴走するため、エラーハンドリングの方法や使用ライブラリなどを明示することが品質担保の鍵だと考えています」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch2-quality">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">7</div>
+      <div class="acc-title">AI出力の品質を担保する4つの手法</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <table>
+        <tr><th>手法</th><th>内容</th><th>自分の実践</th></tr>
+        <tr><td><strong>段階的開発</strong></td><td>1回で全部作らず、小刻みに指示</td><td>NexusCoreを15エージェントに分割して各々指示</td></tr>
+        <tr><td><strong>テスト駆動</strong></td><td>AIにテストも同時に書かせる</td><td>vitest 54テスト・pytest 4771テスト</td></tr>
+        <tr><td><strong>コードレビュー</strong></td><td>AI生成コードを別セッションでレビュー</td><td>v3レビューで42箇所の改善点を特定</td></tr>
+        <tr><td><strong>セキュリティスキャン</strong></td><td>機密情報の漏洩を自動検出</td><td>NPE PolicyEngine 5種スキャナ</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- Chapter 3: コード読解 -->
+  <div class="section-title"><span class="icon">📖</span> Chapter 3: コード読解の基礎 <span class="badge badge-welcome">歓迎</span></div>
+
+  <div class="acc-item" data-key="ch3-steps">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">8</div>
+      <div class="acc-title">コード読解の3ステップ</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <table>
+        <tr><th>ステップ</th><th>比喩</th><th>やること</th></tr>
+        <tr><td><strong>1. 構造を見る</strong></td><td>森を見る</td><td>ファイル構成・クラス図・依存関係</td></tr>
+        <tr><td><strong>2. 流れを追う</strong></td><td>川を遡る</td><td>データがどう入って・どう加工されて・どう出るか</td></tr>
+        <tr><td><strong>3. 詳細を見る</strong></td><td>葉を見る</td><td>個別の関数・条件分岐・エラーハンドリング</td></tr>
+      </table>
+      <p><strong>読むときのポイント — 「入口→出口」を探す:</strong></p>
+      <table>
+        <tr><th>パターン</th><th>入口</th><th>出口</th><th>例</th></tr>
+        <tr><td>Web API</td><td>HTTPリクエスト</td><td>JSONレスポンス</td><td>FastAPIのエンドポイント</td></tr>
+        <tr><td>LINE Bot</td><td>Webhook</td><td>返信メッセージ</td><td>reserve-optimizer</td></tr>
+        <tr><td>CLIツール</td><td>コマンドライン引数</td><td>ターミナル出力</td><td>Pythonスクリプト</td></tr>
+        <tr><td>バッチ処理</td><td>ファイル/DB読込</td><td>ファイル/DB書込</td><td>CSV変換スクリプト</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch3-example">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">9</div>
+      <div class="acc-title">自分のプロジェクトを5ステップで説明</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <p><strong>reserve-optimizerの流れ:</strong></p>
+      <div class="code-block">
+        <div class="code-toolbar"><span class="code-lang">Flow</span></div>
+        <div class="code-pre">① ユーザーがLINEで「予約したい」とメッセージを送る
+② LINE APIがwebhookでメッセージをサーバーに転送
+③ MessageRouterがメッセージを解析し、ステートマシンで状態を判定
+④ 適切なハンドラーが予約データを生成
+⑤ Google Sheets APIでスプレッドシートに予約を書き込む</div>
+      </div>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「コードを読むときは、まず『データの入口と出口』を探します。LINE予約ボットなら、入口はLINE webhook、出口はGoogle Sheetsへの書き込みです。その間の流れを追うと、メッセージ解析→状態判定→データ生成→保存というパイプラインが見えてきます」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Chapter 4: 要件定義 -->
+  <div class="section-title"><span class="icon">📋</span> Chapter 4: 要件定義の実践 <span class="badge badge-practice">実践</span></div>
+
+  <div class="acc-item" data-key="ch4-flow">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">10</div>
+      <div class="acc-title">要件定義の5ステップ</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <div class="code-block">
+        <div class="code-toolbar"><span class="code-lang">Flow</span></div>
+        <div class="code-pre">① ヒアリング    → 「何がしたいか」を聞く
+② 要件整理      → 曖昧な部分を具体化する
+③ 仕様書作成    → 開発できるレベルに分解する
+④ 画面設計      → ユーザーが見るものを定義する
+⑤ 確認・合意    → クライアントと認識を合わせる</div>
+      </div>
+      <p><strong>曖昧な要望を具体化するテクニック</strong> — 「予約システムがほしい」と言われたら:</p>
+      <table>
+        <tr><th>質問</th><th>目的</th><th>具体化</th></tr>
+        <tr><td>「何の予約ですか？」</td><td>対象を特定</td><td>飲食店のテーブル予約</td></tr>
+        <tr><td>「1日何件くらい？」</td><td>規模感</td><td>1日30組、ピークは金曜夜</td></tr>
+        <tr><td>「誰が使いますか？」</td><td>ユーザー</td><td>店の一般客（スマホから）</td></tr>
+        <tr><td>「どういう通知が要る？」</td><td>連絡方法</td><td>店主にLINE通知、客にSMS確認</td></tr>
+        <tr><td>「キャンセルは？」</td><td>例外処理</td><td>前日まで無料、当日は要連絡</td></tr>
+        <tr><td>「決済も必要？」</td><td>スコープ</td><td>いまは予約のみ。決済はPhase 2</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch4-example">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">11</div>
+      <div class="acc-title">実践例: ココナラ受注 SHOWROOM自動入力ツール</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <table>
+        <tr><th>フェーズ</th><th>内容</th></tr>
+        <tr><td>ヒアリング</td><td>「SHOWROOMのギフト入力を自動化したい」</td></tr>
+        <tr><td>要件整理</td><td>対象: 50-100件のギフト送信 / 制約: ブラウザ自動操作 / 納期: 3日</td></tr>
+        <tr><td>仕様書</td><td>Playwrightでブラウザ操作→CSVからデータ読込→入力→送信を自動化</td></tr>
+        <tr><td>成果</td><td>実際に納品済み。職務経歴書に記載</td></tr>
+      </table>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「要件定義で最も重要なのは『聞き漏らさないこと』です。特に例外処理は、ヒアリングで聞かないと後から追加コストがかかります。自分の経験では、SHOWROOM自動入力ツールを受注した際、『エラーが出たらどうするか』を事前に確認したことで、納品後の修正がゼロになりました」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Chapter 5: バイブコーディング実践 -->
+  <div class="section-title"><span class="icon">⚡</span> Chapter 5: バイブコーディング実践 <span class="badge badge-practice">実践</span></div>
+
+  <div class="acc-item" data-key="ch5-flow">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">12</div>
+      <div class="acc-title">バイブコーディングの開発フロー</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <div class="code-block">
+        <div class="code-toolbar"><span class="code-lang">Flow</span></div>
+        <div class="code-pre">┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+│ 1.要件定義 │ →  │ 2.仕様分解 │ →  │ 3.AI実装  │ →  │ 4.検証    │
+│ （人間）   │    │ （人間）   │    │ （AI）    │    │ （人間）   │
+└──────────┘    └──────────┘    └──────────┘    └──────────┘</div>
+      </div>
+      <table>
+        <tr><th>役割</th><th>やること</th></tr>
+        <tr><td><strong>人間（評価関数）</strong></td><td>何をつくるか決める・AIへの指示を設計する・AI出力を審査する・テスト結果を確認する</td></tr>
+        <tr><td><strong>AI（生成関数）</strong></td><td>コードを書く・テストを書く・リファクタリングする・ドキュメントを書く</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch5-results">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">13</div>
+      <div class="acc-title">自分の実績 — 「どこまでできるか」</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <table>
+        <tr><th>プロジェクト</th><th>規模</th><th>バイブコーディングでできたこと</th></tr>
+        <tr><td>NexusCore</td><td>15エージェント・4771テスト</td><td>マルチLLM統合・予算管理・ポリシーエンジン</td></tr>
+        <tr><td>reserve-optimizer</td><td>LINE Bot + Google Sheets</td><td>ステートマシン・O(1)キャッシュ・CI/CD</td></tr>
+        <tr><td>atelier-kyo-manager</td><td>価格監視システム</td><td>スクレイピング・利益計算・価格信頼性チェック</td></tr>
+        <tr><td>ココナラ受注</td><td>SHOWROOM自動入力</td><td>Playwright ブラウザ自動化</td></tr>
+      </table>
+      <div class="qa-box">
+        <div class="qa-q">面接で聞かれたら</div>
+        <div class="qa-a">「バイブコーディングで1年間に23プロジェクトを構築しました。最大の学びは『人間の役割は評価関数』だということです。AIはコードを高速に生成しますが、要件との整合性やセキュリティの最終チェックは人間がやる必要があります。NexusCoreでは4771テストをAIに書かせましたが、テストの『何をテストすべきか』の設計は私が行いました」</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" data-key="ch5-limits">
+    <div class="acc-header" onclick="toggle(this)">
+      <div class="acc-num">14</div>
+      <div class="acc-title">バイブコーディングの限界と対策</div>
+      <span class="acc-arrow">&#9654;</span>
+    </div>
+    <div class="acc-body"><div class="acc-content">
+      <table>
+        <tr><th>限界</th><th>具体例</th><th>対策</th></tr>
+        <tr><td><strong>セキュリティ盲点</strong></td><td>APIキーのハードコード</td><td>PolicyEngine 5種スキャナで自動検出</td></tr>
+        <tr><td><strong>アーキテクチャ破綻</strong></td><td>ファイルが肥大化</td><td>v3レビューで42箇所改善特定</td></tr>
+        <tr><td><strong>テストの品質</strong></td><td>ハッピーパスだけ</td><td>エッジケース・エラーケースを明示的に指示</td></tr>
+        <tr><td><strong>幻覚</strong></td><td>存在しないAPIを呼ぶ</td><td>ドキュメントをコンテキストに与えてから指示</td></tr>
+        <tr><td><strong>コスト暴走</strong></td><td>LLM API費用の増大</td><td>3層CAP（80/1000/1500 JPY）で予算管理</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- Chapter 6: 面接Q&A -->
+  <div class="section-title"><span class="icon">🎯</span> Chapter 6: 面接Q&A集 <span class="badge badge-practice">実践</span></div>
+
+  <div class="qa-box">
+    <div class="qa-q">Q. 「HTML/CSS/APIをそれぞれどう説明しますか？」</div>
+    <div class="qa-a">HTMLはWebページの「構造」、CSSは「見た目」、APIは「システム間の通信窓口」です。例えるなら、HTMLが建物の骨組み、CSSが内装、APIが受付窓口です。</div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Q. 「プロンプト設計のコツは？」</div>
+    <div class="qa-a">5要素を意識しています: 役割・文脈・タスク・制約・出力形式です。特に「制約」が重要で、AIは境界がないと暴走するため、エラーハンドリングの方法や使用ライブラリなどを明示します。</div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Q. 「バイブコーディングで一番苦労したことは？」</div>
+    <div class="qa-a">AIが生成したコードの品質審査です。NexusCoreではv3レビューという手法で、別セッションでコード全体をレビューした結果、42箇所の改善点を見つけました。「書かせる力」と同じくらい「審査する力」が重要だと学びました。</div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Q. 「実務未経験ですが、どうやってキャッチアップしますか？」</div>
+    <div class="qa-a">キャッチアップそのものをバイブコーディングでやっています。知らない技術に出会ったら、まずAIに「これを初心者向けに説明して」と指示し、理解した上で自分のプロジェクトに適用します。この学習方法で1年間にPython・TypeScript・FastAPI・Cloudflare Workersなどを習得しました。</div>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q">Q. 「オールブルーで何をやってみたいですか？」</div>
+    <div class="qa-a">「バイブコーディングの型づくり」に一番惹かれています。自分の経験ではプロンプト設計やテスト駆動の型が見え始めているので、それを実務で検証・体系化したいです。また、クライアント要件のヒアリングから仕様化まで一気通貫で関われる環境に魅力を感じています。</div>
+  </div>
+
+  <div class="footer">
+    <a href="https://github.com/fukukei23/vibe-coding-interview-guide">GitHub リポジトリ</a> ·
+    相互リンク: <a href="https://fukukei23.github.io/python-reading-guide/">Python 読解ガイド</a>
+  </div>
+</div>
+
+<script>
+function toggle(h){const i=h.closest(".acc-item"),o=i.classList.contains("open");i.classList.toggle("open",!o);const k=i.dataset.key;if(k)localStorage.setItem("acc_"+k,(!o).toString());}
+document.querySelectorAll(".acc-item[data-key]").forEach(i=>{const k=i.dataset.key;if(localStorage.getItem("acc_"+k)==="true")i.classList.add("open");});
+</script>
+</body>
+</html>
